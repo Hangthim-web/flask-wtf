@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title  %}Login Page{% endblock %}
+{% block content %}
+<form action="POST">
+    {{ form.hidden_tag() }}
+    {{ form.email.label }}{{ form.email }}<br><br>
+    {{ form.password.label }}{{ form.password }}<br><br>
+    {{ form.submit }}
+
+</form>
+
+{% endblock %}
