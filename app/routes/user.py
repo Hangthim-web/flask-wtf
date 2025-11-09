@@ -1,5 +1,5 @@
 from flask import Blueprint,render_template,redirect,url_for,flash 
-from app.forms import RegisterForm,LoginForm 
+from app.forms.UserForm import RegisterForm,LoginForm 
 from app.models.User import User 
 from app.extensions import db 
 from flask_login import login_user,login_required,logout_user 
@@ -38,7 +38,7 @@ def login():
         
         flash('invalid email and password')
         return redirect(url_for('auth.login'))  
-    return render_template('auth/login.html',form=form)
+    return render_template('user/login.html',form=form)
 
 
 @auth_bp.route('/dashboard')
